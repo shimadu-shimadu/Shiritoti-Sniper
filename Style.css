@@ -1,0 +1,244 @@
+html {
+    background-color: #aaaaaa;
+}
+
+body {
+    max-width: 480px;
+    min-height: 100dvh;
+    margin: auto;
+    background-color: #f5f8fc;
+    color: #243b53;
+    font-family: sans-serif;
+}
+
+section {
+    padding: 24px;
+    box-sizing: border-box;
+    text-align: center;
+}
+
+.Title{
+    font-size: 28px;
+    font-weight: bold;
+    color: #C0FFEE;
+    background-color: #555555;
+    
+    margin: 40px 0;
+}
+
+button {
+    background-color: #315d8c;
+    color: white;
+    border: none;
+    border-radius: 8px;
+    padding: 14px 24px;
+    font-size: 18px;
+    cursor: pointer;
+    touch-action: manipulation;
+}
+
+#StartScreen button {
+    display: block;
+    width: 80%;
+    margin: 20px auto;
+}
+
+#HowtoPlay {
+    background-color: transparent;
+    color: #315d8c;
+    border: 2px solid #b5c8dc;
+}
+
+[hidden] {
+    display: none !important;
+}
+
+#LetterDialog {
+    width: 90%;
+    max-width: 360px;
+    box-sizing: border-box;
+    padding: 16px;
+    border: none;
+    border-radius: 12px;
+    background-color: #f5f8fc;
+}
+
+#LetterDialog[open] {
+    display: grid;
+    grid-template-columns: repeat(5, 1fr);
+    gap: 6px;
+}
+
+#LetterDialog button {
+    padding: 10px 0;
+    font-size: 20px;
+}
+
+#LetterDialog::backdrop {
+    background-color: rgba(0, 0, 0, 0.4);
+}
+
+.Difficulty.selected {
+    background-color: #2d527a;
+    color: white;
+}
+
+/* 対戦相手とターゲット */
+#Versus {
+    display: flex;
+    align-items: center;
+    justify-content: space-around;
+    margin-bottom: 20px;
+}
+
+.Player {
+    width: 35%;
+    font-weight: bold;
+}
+
+.TargetBox {
+    width: 70px;
+    height: 70px;
+    margin: auto;
+    display: grid;
+    place-items: center;
+    background-color: white;
+    border: 2px solid #b5c8dc;
+    border-radius: 12px;
+    font-size: 36px;
+}
+
+#VS {
+    font-size: 24px;
+    font-weight: bold;
+    color: #7890a8;
+}
+
+/* 手番表示 */
+#Turn {
+    background-color: #dce7f2;
+    padding: 10px;
+    border-radius: 8px;
+    font-weight: bold;
+    margin-bottom: 10px;
+}
+
+/* トーク画面 */
+#ChatHistory {
+    height: 35dvh;
+    overflow-y: auto;
+    background-color: #e4edf6;
+    border-radius: 12px;
+    padding: 12px;
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+}
+
+/* 吹き出し共通 */
+.Bubble {
+    max-width: 75%;
+    padding: 12px 18px;
+    border-radius: 16px;
+    font-size: 20px;
+    overflow-wrap: anywhere;
+}
+
+/* CPUは左側 */
+.CpuBubble {
+    align-self: flex-start;
+    background-color: white;
+}
+
+/* プレイヤーは右側 */
+.PlayerBubble {
+    align-self: flex-end;
+    background-color: #c8def5;
+}
+
+/* 入力エリア */
+#InputArea {
+    margin-top: 12px;
+}
+
+#WordInput {
+    width: 65%;
+    padding: 12px;
+    box-sizing: border-box;
+    border: 1px solid #b5c8dc;
+    border-radius: 8px;
+    font-size: 18px;
+}
+
+#Answer {
+    padding: 12px;
+}
+
+.GameHeader {
+    position: relative;
+}
+
+.GameHeader .Title {
+    font-size: 24px;
+    margin: 0 0 20px;
+    padding: 12px 40px;
+}
+
+#GiveUp {
+    position: absolute;
+    left: 0;
+    top: 50%;
+    transform: translateY(-50%);
+    background-color: transparent;
+    color: white;
+    font-size: 36px;
+    padding: 8px;
+}
+
+/*結果画面*/
+#ResultScreen {
+    text-align: center;
+}
+
+#Result {
+    font-size: 32px;
+    margin: 40px 0;
+}
+
+#ResultTargets {
+    display: flex;
+    gap: 16px;
+    margin-bottom: 40px;
+}
+
+.ResultCard {
+    flex: 1;
+    background-color: white;
+    border-radius: 12px;
+    padding: 12px;
+}
+
+#ResultPlayerTarget,
+#ResultCpuTarget {
+    font-size: 48px;
+    font-weight: bold;
+    margin: 16px 0;
+}
+
+#Retry,
+#ReturnHome {
+    display: block;
+    width: 100%;
+    margin: 12px 0;
+    padding: 16px;
+}
+
+#LetterBox {
+    display: block;
+    margin: 16px auto 24px;
+}
+
+#GameStart {
+    display: block;
+    margin: 24px auto;
+}

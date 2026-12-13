@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html lang="ja">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>しりとりスナイパー</title>
+
+    <link rel="stylesheet" href="style.css">
+    <script src="dictionary.js" defer></script>
+    <script src="game.js" defer></script>
+    <script src="cpu.js" defer></script>
+    <script src="main.js" defer></script>
+
+</head>
+
+<body>
+<!-- タイトル画面-->
+    <section id = "StartScreen">
+        <div class = "Title">しりとりスナイパー</div>
+
+        <button id = "StartSetting">スタート</button>
+
+        <button id = "HowtoPlay">遊び方</button>
+    </section>
+
+
+<!-- 設定画面-->
+    <section id = "Setting" hidden>
+        <div class = "Title">しりとりスナイパー</div>
+        
+        <div id = "PlaySetting">
+            <p>CPUの強さ</p>
+            <div id="Difficulty">
+                <button class="Difficulty selected" data-level="easy">初級</button>
+                <button class="Difficulty" data-level="normal">中級</button>
+                <button class="Difficulty" data-level="hard">上級</button>
+            </div>
+
+            <p>自分のターゲットを選ぶ</p>
+            <button id = "LetterBox">□</button>
+            <dialog id="LetterDialog">
+                <!-- 五十音表 -->
+            </dialog>
+
+
+            <button id = "GameStart">スタート</button>
+            <button id="BackToHome">戻る</button>
+
+        </div>
+    </section>
+
+
+<!-- 対戦画面-->    
+    <section id="GameScreen" hidden>
+    <div class="GameHeader">
+        <button id="GiveUp" aria-label="ギブアップ">←</button>
+        <h1 class="Title">しりとりスナイパー</h1>
+    </div>
+
+    <div id="Versus">
+        <div class="Player">
+            <p>CPU</p>
+            <div id="CpuTarget" class="TargetBox">？</div>
+        </div>
+
+        <div id="VS">VS</div>
+
+        <div class="Player">
+            <p>あなた</p>
+            <div id="PlayerTarget" class="TargetBox"></div>
+        </div>
+    </div>
+
+    <div id="Turn">あなたの番</div>
+
+    <div id="ChatHistory"></div>
+
+    <div id="InputArea">
+        <p id="Message"></p>
+        <input id="WordInput" type="text"
+               placeholder="ひらがなで入力">
+        <button id="Answer">送信</button>
+    </div>
+    </section>
+
+<!-- 結果画面-->  
+<section id="ResultScreen" hidden>
+    <h1>対戦結果</h1>
+    <h2 id="Result"></h2>
+
+    <div id="ResultTargets">
+        <div class="ResultCard">
+            <p>あなたのターゲット</p>
+            <p id="ResultPlayerTarget"></p>
+        </div>
+
+        <div class="ResultCard">
+            <p>CPUのターゲット</p>
+            <p id="ResultCpuTarget"></p>
+        </div>
+    </div>
+
+    <button id="Retry">もう一度遊ぶ</button>
+    <button id="ReturnHome">ホームに戻る</button>
+</section>
+
+
+</body>
+
+</html>
