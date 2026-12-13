@@ -1,3 +1,12 @@
+let dictionary = [];
+
+async function loadDictionary() {
+    const response = await fetch("./dictionary.json");
+    dictionary = await response.json();
+}
+
+loadDictionary();
+
 //画面切り替え。全部を隠して、選んだものだけ表示
 function showScreen(screenId) {
     const screens = document.querySelectorAll("section");
@@ -78,12 +87,12 @@ function submitWord(word) {
     currentLetter = getLastLetter(word);
 
     if (currentTurn === "あなた" && currentLetter === cpuTarget) {
-    finishGame("あなたの勝ち！");
+    finishGame("ヒット！あなたの勝ち！");
     return;
     }
 
     if (currentTurn === "CPU" && currentLetter === playerTarget) {
-        finishGame("あなたの負け！");
+        finishGame("見抜かれた！あなたの負け");
         return;
     }
 
